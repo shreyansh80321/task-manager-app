@@ -39,7 +39,7 @@ h1 {
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #ffffff;
 }
 
 .task-item.completed span {
@@ -72,4 +72,29 @@ button:hover {
 .touch-target {
   min-width: 44px;
   min-height: 44px;
+}
+
+/* Pixel tweak helpers */
+.row-selected {
+  background: #eef7ff;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.badge-soft {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 4px 8px;
+  border-radius: 999px;
+}
+
+.search-large {
+  height: 44px;
+  font-size: 14px;
+  box-shadow: none;
 }

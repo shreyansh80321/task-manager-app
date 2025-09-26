@@ -3,6 +3,7 @@ import Topbar from "./components/Topbar";
 import Sidebar from "./components/Sidebar";
 import TaskList from "./components/TaskList";
 import AddTaskModal from "./components/AddTaskModal.jsx";
+import RightRail from "./components/RightRail";
 
 export default function App() {
   const [showModal, setShowModal] = useState(false);
@@ -36,7 +37,9 @@ export default function App() {
           assigneeFilter={assigneeFilter}
         />
       </div>
+      <RightRail />
       {showModal && <AddTaskModal close={() => setShowModal(false)} />}
+
     </div>
   );
 }

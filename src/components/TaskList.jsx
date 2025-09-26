@@ -45,7 +45,7 @@ export default function TaskList({
     <div className="flex-1 overflow-y-auto bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {Object.keys(grouped).map((group) => (
-          <div key={group} className="border-b">
+          <div key={group} className="border-gray-100">
             <h2 className="px-6 py-3 font-semibold text-gray-700 flex items-center justify-between text-sm">
               <div className="flex items-center gap-3">
                 <span className="text-gray-600">{group}</span>

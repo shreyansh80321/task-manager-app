@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTasks } from "../context/TaskContext";
+import { RiExpandUpDownLine } from "react-icons/ri";
 
 export default function Topbar({
   onAddTask,
@@ -21,8 +22,8 @@ export default function Topbar({
   }, [tasks]);
 
   return (
-    <div className="flex items-center justify-between px-4 md:px-6 py-3 border-b bg-white shadow-sm">
-      <div className="flex items-center gap-3 w-full md:w-auto">
+    <div className="flex items-center justify-between px-4 md:px-6 py-3 border-gray-100 bg-white shadow-sm">
+      <div className="flex items-center gap-3 flex-1">
         {/* Mobile hamburger to toggle sidebar */}
         <button
           onClick={onToggleSidebar}
@@ -45,24 +46,48 @@ export default function Topbar({
           </svg>
         </button>
 
-        <div className="relative flex-1 md:flex-none">
+        <div className="relative flex-1">
+          <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path
+                d="M21 21l-4.35-4.35"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <circle
+                cx="11"
+                cy="11"
+                r="6"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search"
-            className="border rounded-full pl-4 pr-4 py-2 text-sm w-full bg-gray-50 focus:ring focus:ring-blue-200"
+            className="border rounded-2xl border-white pl-12 pr-4 py-3 text-sm w-full bg-gray-100 focus:ring focus:ring-blue-200 search-small"
           />
         </div>
 
         {/* small filter pill between search and assignees (placeholder design element) */}
         <div className="hidden sm:inline-block">
-          <button className="text-sm border rounded-full px-3 py-1 bg-white shadow-sm text-gray-600">
+          <button className="text-lg border rounded-2xl border-white px-3 py-1 bg-gray-100 shadow-sm text-gray-600">
             <svg
-              width="14"
-              height="14"
+              width="20"
+              height="20"
               viewBox="0 0 24 24"
-              className="inline-block mr-2 text-gray-400"
+              className="inline-block text-gray-400"
             >
               <path
                 d="M3 5h18M7 12h10M10 19h4"
@@ -72,29 +97,20 @@ export default function Topbar({
                 strokeLinejoin="round"
               />
             </svg>
-            Filters
           </button>
         </div>
       </div>
 
       <div className="flex items-center gap-3">
-
         {/* Assignees dropdown pill */}
         <div className="relative">
           <button
             onClick={() => setOpen((s) => !s)}
-            className="text-sm border rounded-full px-4 py-2 bg-gray-50 hover:bg-gray-100 flex items-center gap-2"
+            className="text-sm border rounded-2xl border-white px-4 py-2 bg-gray-100 hover:bg-gray-100 flex items-center gap-2"
             aria-expanded={open}
           >
+            <RiExpandUpDownLine />
             {assigneeFilter === "All" ? "Assignees" : assigneeFilter}
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              className="text-gray-500"
-            >
-              <path d="M7 10l5 5 5-5z" />
-            </svg>
           </button>
 
           {open && (
